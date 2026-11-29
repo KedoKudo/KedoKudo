@@ -13,10 +13,7 @@ jobs:
       contents: write
     steps:
       - name: Generate snake animations
-        # miccy/snake-evolution scrapes GitHub's public contribution HTML instead
-        # of using the GraphQL contributionsCollection query, which was rejected
-        # with RESOURCE_LIMITS_EXCEEDED for this account even with an explicit
-        # one-year date range. HTML scraping bypasses that limit entirely.
+        # Scrapes contribution HTML; the GraphQL contributions query hits RESOURCE_LIMITS_EXCEEDED.
         uses: miccy/snake-evolution@42e6db66e50979a0fffbb857ed833c731f77abae
         with:
           github_user_name: ${{ github.repository_owner }}

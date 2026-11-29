@@ -21,6 +21,7 @@ import json
 import os
 import sys
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -118,7 +119,8 @@ def main() -> None:
         return
 
     HIGHLIGHT_PATH.parent.mkdir(exist_ok=True)
-    HIGHLIGHT_PATH.write_text(text + "\n")
+    updated = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    HIGHLIGHT_PATH.write_text(f"<!-- updated: {updated} -->\n{text}\n")
     print(f"AI highlight refreshed via {MODEL}.")
 
 
