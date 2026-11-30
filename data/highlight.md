@@ -1,4 +1,4 @@
-- Deep in [NEREIDS](https://github.com/ornlneutronimaging/NEREIDS), where I recently validated our forward model against SAMMY for cases with gaps in the Ta oracle and chased down a low-energy lattice ripple fix.
-- Actively developing [rustpix](https://github.com/ornlneutronimaging/rustpix), tackling TPX3 timing decisions, TDC setting deprecations, and SNS gap-neutron documentation.
-- Maintaining the distribution side of things through [homebrew-rustpix](https://github.com/ornlneutronimaging/homebrew-rustpix) to make installation smoother.
-- Contributing upstream to [Mantid](https://github.com/mantidproject/mantid) with code and reviews on the neutron data reduction framework.
+- I'm deep into [NEREIDS](https://github.com/ornlneutronimaging/NEREIDS), refining the neutron resonance forward model with work on pulse calibration, capture-gamma timing, and open-beam handling while validating against SAMMY.
+- I'm improving [bm3dornl](https://github.com/ornlneutronimaging/bm3dornl), our BM3D-based denoising library for neutron imaging, through a rapid round of pull requests and reviews.
+- I'm maintaining and reviewing across the broader neutron software ecosystem, including [NeuNorm](https://github.com/ornlneutronimaging/NeuNorm), [iBeatles](https://github.com/ornlneutronimaging/iBeatles), [CylindricalGeometryCorrection](https://github.com/ornlneutronimaging/CylindricalGeometryCorrection), and [Mantid](https://github.com/mantidproject/mantid).
+- I'm also exploring AI tooling on the side, having recently forked [heretic](https://github.com/p-e-w/heretic) to dig into its approach.

@@ -17,10 +17,10 @@ I work at the intersection of **neutron scattering science**, **AI research**, a
 ## 🤖 Currently Exploring
 
 <!-- AI-HIGHLIGHT:START -->
-- Deep in [NEREIDS](https://github.com/ornlneutronimaging/NEREIDS), where I recently validated our forward model against SAMMY for cases with gaps in the Ta oracle and chased down a low-energy lattice ripple fix.
-- Actively developing [rustpix](https://github.com/ornlneutronimaging/rustpix), tackling TPX3 timing decisions, TDC setting deprecations, and SNS gap-neutron documentation.
-- Maintaining the distribution side of things through [homebrew-rustpix](https://github.com/ornlneutronimaging/homebrew-rustpix) to make installation smoother.
-- Contributing upstream to [Mantid](https://github.com/mantidproject/mantid) with code and reviews on the neutron data reduction framework.
+- I'm deep into [NEREIDS](https://github.com/ornlneutronimaging/NEREIDS), refining the neutron resonance forward model with work on pulse calibration, capture-gamma timing, and open-beam handling while validating against SAMMY.
+- I'm improving [bm3dornl](https://github.com/ornlneutronimaging/bm3dornl), our BM3D-based denoising library for neutron imaging, through a rapid round of pull requests and reviews.
+- I'm maintaining and reviewing across the broader neutron software ecosystem, including [NeuNorm](https://github.com/ornlneutronimaging/NeuNorm), [iBeatles](https://github.com/ornlneutronimaging/iBeatles), [CylindricalGeometryCorrection](https://github.com/ornlneutronimaging/CylindricalGeometryCorrection), and [Mantid](https://github.com/mantidproject/mantid).
+- I'm also exploring AI tooling on the side, having recently forked [heretic](https://github.com/p-e-w/heretic) to dig into its approach.
 <!-- AI-HIGHLIGHT:END -->
 
 <sub>✨ This section is written by <a href="https://www.anthropic.com/claude">Claude</a> (`anthropic/claude-opus-4.8` via <a href="https://openrouter.ai">OpenRouter</a>), which reviews my recent public GitHub activity on a schedule and summarizes what I've been working on. See <a href="#%EF%B8%8F-how-this-profile-works">how this profile works</a>.</sub>
@@ -61,7 +61,7 @@ I work at the intersection of **neutron scattering science**, **AI research**, a
   <img src="assets/stats.svg" alt="GitHub snapshot showing followers, repository and star counts plus top languages." />
 </p>
 
-<p><sub>Last sync: Sunday, November 29, 2026 at 3:24 AM CST · 42 followers · 227 repos tracked (200 public) · 71 stars · Top languages: C++ (30.8%), Python (28.6%), HTML (22.6%), C (6.5%), IGOR Pro (4.5%), Rust (2.4%)</sub></p>
+<p><sub>Last sync: Monday, November 30, 2026 at 3:14 AM CST · 42 followers · 227 repos tracked (200 public) · 71 stars · Top languages: C++ (30.8%), Python (28.6%), HTML (22.6%), C (6.5%), IGOR Pro (4.5%), Rust (2.4%)</sub></p>
 
 <p align="center">
   <picture>
@@ -87,4 +87,4 @@ This README is not edited by hand — it's the output of a small agentic pipelin
 [![ORNL](https://img.shields.io/badge/ORNL-Profile-orange?style=flat&logo=atom)](https://www.ornl.gov/staff-profile/chen-zhang)
 [![ORCID](https://img.shields.io/badge/ORCID-Profile-green?style=flat&logo=orcid)](https://orcid.org/0000-0001-8374-4467)
 
-<sub>Last updated on Sunday, November 29, 2026 at 3:24 AM CST.</sub>
+<sub>Last updated on Monday, November 30, 2026 at 3:14 AM CST.</sub>
