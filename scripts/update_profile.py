@@ -234,7 +234,7 @@ def build_svg(stats: dict) -> str:
     tiles = [
         (f"{stats['totalStars']:,}", "Stars"),
         (f"{stats['followers']:,}", "Followers"),
-        (f"{stats.get('trackedRepos') or stats['publicRepos']:,}", "Repositories"),
+        (f"{stats.get('trackedRepos', stats['publicRepos']):,}", "Repositories"),
     ]
     tile_w = inner / len(tiles)
     tiles_svg = "\n".join(
@@ -332,7 +332,7 @@ def render_readme(stats: dict) -> None:
         ai_highlight_date=highlight_date,
         stats_generated_at=format_timestamp(stats["generatedAt"]),
         stats_followers=f"{stats['followers']:,}",
-        stats_tracked_repos=f"{stats.get('trackedRepos') or stats['publicRepos']:,}",
+        stats_tracked_repos=f"{stats.get('trackedRepos', stats['publicRepos']):,}",
         stats_total_stars=f"{stats['totalStars']:,}",
         stats_top_languages=stats["topLanguagesText"],
     )
