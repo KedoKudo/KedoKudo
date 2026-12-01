@@ -12,13 +12,13 @@ I work at the intersection of **neutron scattering science**, **AI research**, a
 ## Currently Exploring
 
 <!-- AI-HIGHLIGHT:START -->
-- Deep in [NEREIDS](https://github.com/ornlneutronimaging/NEREIDS), where I recently validated our forward model against SAMMY for cases with gaps in the Ta oracle and chased down a low-energy lattice ripple fix.
-- Actively developing [rustpix](https://github.com/ornlneutronimaging/rustpix), tackling TPX3 timing decisions, TDC setting deprecations, and SNS gap-neutron documentation.
-- Maintaining the distribution side of things through [homebrew-rustpix](https://github.com/ornlneutronimaging/homebrew-rustpix) to make installation smoother.
-- Contributing upstream to [Mantid](https://github.com/mantidproject/mantid) with code and reviews on the neutron data reduction framework.
+- I'm deep into [NEREIDS](https://github.com/ornlneutronimaging/NEREIDS), refining the neutron resonance forward model with work on pulse calibration, capture-gamma timing, and open-beam handling while validating against SAMMY.
+- I'm improving [bm3dornl](https://github.com/ornlneutronimaging/bm3dornl), our BM3D-based denoising library for neutron imaging, through a rapid round of pull requests and reviews.
+- I'm maintaining and reviewing across the broader neutron software ecosystem, including [NeuNorm](https://github.com/ornlneutronimaging/NeuNorm), [iBeatles](https://github.com/ornlneutronimaging/iBeatles), [CylindricalGeometryCorrection](https://github.com/ornlneutronimaging/CylindricalGeometryCorrection), and [Mantid](https://github.com/mantidproject/mantid).
+- I'm also exploring AI tooling on the side, having recently forked [heretic](https://github.com/p-e-w/heretic) to dig into its approach.
 <!-- AI-HIGHLIGHT:END -->
 
-<sub>Written by <a href="https://www.anthropic.com/claude">Claude</a> from my recent public GitHub activity, updated November 23, 2026. See <a href="scripts/ai_highlight.py">how</a>.</sub>
+<sub>Written by <a href="https://www.anthropic.com/claude">Claude</a> from my recent public GitHub activity, updated November 30, 2026. See <a href="scripts/ai_highlight.py">how</a>.</sub>
 
 ## Featured Projects
 
@@ -54,10 +54,10 @@ Claude Code · OpenRouter · uv · GitHub Actions
 <br>
 
 <p align="center">
-  <img src="assets/stats.svg" alt="GitHub snapshot: 70 stars, 42 followers, 137 repositories. Top languages: Python (52.1%), Rust (31.3%), C++ (8.6%), Vim Script (3.3%), JavaScript (2%), CSS (0.5%)." />
+  <img src="assets/stats.svg" alt="GitHub snapshot: 70 stars, 43 followers, 137 repositories. Top languages: Python (52.2%), Rust (31.3%), C++ (8.6%), Vim Script (3.3%), JavaScript (2%), CSS (0.5%)." />
 </p>
 
-<p align="center"><sub>Synced Sunday, November 29, 2026 at 10:34 AM CST</sub></p>
+<p align="center"><sub>Synced Tuesday, December 1, 2026 at 12:10 PM CST</sub></p>
 
 </details>
 
