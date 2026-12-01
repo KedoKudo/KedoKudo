@@ -15,7 +15,7 @@ jobs:
       GITHUB_USERNAME: KedoKudo
       ORG_NAMES: ornlneutronimaging
       ORG_REPO_FILTER: contributed
-      EXCLUDED_LANGUAGES: Makefile,Jupyter Notebook
+      EXCLUDED_LANGUAGES: Makefile,Jupyter Notebook,HTML
       LANGUAGE_MODE: bytes
       LANGUAGE_REPO_LIMIT: 200
       TOP_LANGUAGES_LIMIT: 6

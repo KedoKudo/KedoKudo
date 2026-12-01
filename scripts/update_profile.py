@@ -5,25 +5,14 @@
 """Fetch GitHub stats, render assets/stats.svg, and generate README.md from a template.
 
 Runs with zero installed dependencies: `uv run scripts/update_profile.py`.
-
-Environment variables:
-    GITHUB_USERNAME       GitHub login to profile (default: KedoKudo)
-    GITHUB_TOKEN          token for authenticated API calls (recommended in CI)
-    ORG_NAMES             comma-separated orgs whose repos should also be tracked
-    ORG_REPO_FILTER       "contributed" (default) only counts org repos the user
-                          contributed to; "all" counts every public org repo
-    ORG_REPO_LIMIT        cap on org repos after filtering (0/unset = no cap)
-    EXCLUDED_LANGUAGES    comma-separated languages to drop from the breakdown
-    LANGUAGE_MODE         "bytes" (per-repo language bytes) or "primary"
-    LANGUAGE_REPO_LIMIT   max repos sampled for byte counts (default: 120)
-    TOP_LANGUAGES_LIMIT   languages shown in the breakdown (default: 6)
-    STATS_SOURCE_FILE     read stats from this JSON file instead of the API
+Configured by environment variables listed in CLAUDE.md.
 """
 
 from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -42,6 +31,7 @@ TOKEN = os.environ.get("GITHUB_TOKEN", "")
 ORG_NAMES = [o.strip() for o in os.environ.get("ORG_NAMES", "").split(",") if o.strip()]
 ORG_REPO_FILTER = os.environ.get("ORG_REPO_FILTER", "contributed").lower()
 ORG_REPO_LIMIT = int(os.environ.get("ORG_REPO_LIMIT", "0") or 0)
+INCLUDE_FORKS = os.environ.get("INCLUDE_FORKS", "false").lower() == "true"
 EXCLUDED_LANGUAGES = {
     lang.strip().lower()
     for lang in os.environ.get("EXCLUDED_LANGUAGES", "Makefile,Jupyter Notebook").split(",")
@@ -183,6 +173,8 @@ def fetch_stats() -> dict:
     user_repos = fetch_paginated(f"{API_BASE}/users/{USERNAME}/repos")
     org_repos = collect_org_repos() if ORG_NAMES else []
     tracked = merge_repos(user_repos, org_repos)
+    if not INCLUDE_FORKS:
+        tracked = [r for r in tracked if not r.get("fork")]
     languages = summarize_languages(tracked)
     return {
         "username": USERNAME,
@@ -233,17 +225,16 @@ FALLBACK_COLORS = ["#58a6ff", "#2ea043", "#d29922", "#db61a2", "#f78166", "#8b94
 def build_svg(stats: dict) -> str:
     from html import escape
 
-    width, height, padding = 720, 244, 28
+    width, height, padding = 720, 222, 28
     inner = width - padding * 2
 
     generated = datetime.fromisoformat(stats["generatedAt"].replace("Z", "+00:00"))
     title_date = generated.astimezone(PROFILE_TIME_ZONE).strftime("%b %-d, %Y")
 
     tiles = [
+        (f"{stats['totalStars']:,}", "Stars"),
         (f"{stats['followers']:,}", "Followers"),
-        (f"{stats['following']:,}", "Following"),
-        (f"{stats.get('trackedRepos') or stats['publicRepos']:,}", "Repos tracked"),
-        (f"{stats['totalStars']:,}", "Stars earned"),
+        (f"{stats.get('trackedRepos', stats['publicRepos']):,}", "Repositories"),
     ]
     tile_w = inner / len(tiles)
     tiles_svg = "\n".join(
@@ -253,30 +244,18 @@ def build_svg(stats: dict) -> str:
         for i, (value, label) in enumerate(tiles)
     )
 
-    languages = stats.get("topLanguages", [])
-    bar_y, bar_h = 166, 12
-    segments, legend = [], []
-    x = float(padding)
-    for i, lang in enumerate(languages):
+    # Each language is named with its share in text; the dot is decorative.
+    legend = []
+    for i, lang in enumerate(stats.get("topLanguages", [])):
         color = LANG_COLORS.get(lang["language"].lower(), FALLBACK_COLORS[i % len(FALLBACK_COLORS)])
-        seg_w = lang["percent"] / 100 * inner
-        segments.append(
-            f'<rect x="{x:.1f}" y="{bar_y}" width="{max(seg_w - 2, 2):.1f}" height="{bar_h}" fill="{color}" />'
-        )
         col, row = i % 3, i // 3
         lx = padding + col * (inner / 3)
-        ly = 204 + row * 22
+        ly = 182 + row * 24
         legend.append(
-            f'<g class="fade" style="animation-delay: {0.5 + i * 0.08:.2f}s">'
+            f'<g class="fade" style="animation-delay: {0.4 + i * 0.05:.2f}s">'
             f'<circle cx="{lx + 5:.0f}" cy="{ly - 4}" r="5" fill="{color}" />'
             f'<text x="{lx + 16:.0f}" y="{ly}" class="legend">'
             f'{escape(lang["language"])} <tspan class="label">{lang["percent"]:g}%</tspan></text></g>'
-        )
-        x += seg_w
-    if x < padding + inner - 2:  # top-N truncation leaves a remainder — show it as "other"
-        segments.append(
-            f'<rect x="{x:.1f}" y="{bar_y}" width="{padding + inner - x:.1f}" height="{bar_h}" '
-            'class="other" />'
         )
 
     return f"""<?xml version="1.0" encoding="UTF-8"?>
@@ -291,35 +270,24 @@ def build_svg(stats: dict) -> str:
     .label  {{ font-size: 12px; fill: #656d76; }}
     .section {{ font-size: 12px; font-weight: 600; fill: #656d76; letter-spacing: .5px; }}
     .legend {{ font-size: 12.5px; font-weight: 600; fill: #1f2328; }}
-    .other  {{ fill: #d0d7de; }}
     @media (prefers-color-scheme: dark) {{
       .card   {{ fill: #0d1117; stroke: #30363d; }}
       .title, .number, .legend {{ fill: #f0f6fc; }}
       .date, .label, .section {{ fill: #8b949e; }}
-      .other  {{ fill: #30363d; }}
     }}
-    .fade {{ opacity: 0; animation: fadeIn .6s ease forwards; }}
-    .bar-anim {{ transform: scaleX(0); transform-origin: {padding}px 0; animation: grow .9s .35s cubic-bezier(.2,.7,.3,1) forwards; }}
+    .fade {{ opacity: 0; animation: fadeIn .6s ease-in-out forwards; }}
     @keyframes fadeIn {{ to {{ opacity: 1; }} }}
-    @keyframes grow {{ to {{ transform: scaleX(1); }} }}
+    @media (prefers-reduced-motion: reduce) {{
+      .fade {{ animation: none; opacity: 1; }}
+    }}
   </style>
-  <defs>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#58a6ff" />
-      <stop offset="100%" stop-color="#2ea043" />
-    </linearGradient>
-    <clipPath id="card-clip"><rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="14" /></clipPath>
-    <clipPath id="bar-clip"><rect x="{padding}" y="{bar_y}" width="{inner}" height="{bar_h}" rx="6" /></clipPath>
-  </defs>
   <rect class="card" x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="14" stroke-width="1" />
-  <rect x="0" y="0" width="{width}" height="4" fill="url(#accent)" clip-path="url(#card-clip)" />
   <g class="fade">
     <text x="{padding}" y="48" class="title">{stats.get('username', USERNAME)} · GitHub Snapshot</text>
     <text x="{width - padding}" y="48" text-anchor="end" class="date">{title_date}</text>
   </g>
   {tiles_svg}
-  <text x="{padding}" y="152" class="section fade" style="animation-delay: .3s">TOP LANGUAGES</text>
-  <g class="bar-anim" clip-path="url(#bar-clip)">{''.join(segments)}</g>
+  <text x="{padding}" y="156" class="section fade" style="animation-delay: .3s">TOP LANGUAGES</text>
   {''.join(legend)}
 </svg>"""
 
@@ -331,25 +299,40 @@ def format_timestamp(value: str | datetime) -> str:
     return local.strftime("%A, %B %-d, %Y at %-I:%M %p %Z")
 
 
-def load_ai_highlight() -> str:
+HIGHLIGHT_STAMP = re.compile(r"^<!-- updated: (\d{4}-\d{2}-\d{2}) -->\n?")
+
+
+def load_ai_highlight() -> tuple[str, str]:
+    """Return the highlight bullets and the date suffix for its credit line.
+
+    The suffix is empty when `data/highlight.md` carries no `updated:` stamp.
+    """
     highlight_path = REPO_ROOT / "data" / "highlight.md"
-    if highlight_path.exists() and highlight_path.read_text().strip():
-        return highlight_path.read_text().strip()
-    return (
-        "- Neutron data reduction workflows, agentic AI for scientific computing, "
-        "and whatever my commit history says I should be doing."
-    )
+    text = highlight_path.read_text().strip() if highlight_path.exists() else ""
+    stamp = HIGHLIGHT_STAMP.match(text)
+    if stamp:
+        text = text[stamp.end():].strip()
+    if not text:
+        return (
+            "- Neutron data reduction workflows, agentic AI for scientific computing, "
+            "and whatever my commit history says I should be doing.",
+            "",
+        )
+    if not stamp:
+        return text, ""
+    updated = datetime.strptime(stamp.group(1), "%Y-%m-%d")
+    return text, f", updated {updated.strftime('%B %-d, %Y')}"
 
 
 def render_readme(stats: dict) -> None:
     template = Template((REPO_ROOT / "templates" / "README.md.tmpl").read_text())
+    highlight, highlight_date = load_ai_highlight()
     readme = template.substitute(
-        date=format_timestamp(datetime.now(timezone.utc)),
-        ai_highlight=load_ai_highlight(),
+        ai_highlight=highlight,
+        ai_highlight_date=highlight_date,
         stats_generated_at=format_timestamp(stats["generatedAt"]),
         stats_followers=f"{stats['followers']:,}",
-        stats_tracked_repos=f"{stats.get('trackedRepos') or stats['publicRepos']:,}",
-        stats_public_repos=f"{stats['publicRepos']:,}",
+        stats_tracked_repos=f"{stats.get('trackedRepos', stats['publicRepos']):,}",
         stats_total_stars=f"{stats['totalStars']:,}",
         stats_top_languages=stats["topLanguagesText"],
     )

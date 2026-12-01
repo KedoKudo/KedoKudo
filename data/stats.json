@@ -1,45 +1,45 @@
 {
   "username": "KedoKudo",
-  "generatedAt": "2026-12-01T09:33:54.815826Z",
+  "generatedAt": "2026-12-01T18:10:47.650382Z",
   "followers": 43,
   "following": 95,
   "publicRepos": 200,
-  "trackedRepos": 227,
-  "totalStars": 71,
+  "trackedRepos": 137,
+  "totalStars": 70,
   "topLanguages": [
     {
-      "language": "C++",
-      "bytes": 85417328,
-      "percent": 30.8
-    },
-    {
       "language": "Python",
-      "bytes": 79288823,
-      "percent": 28.6
-    },
-    {
-      "language": "HTML",
-      "bytes": 62830349,
-      "percent": 22.6
-    },
-    {
-      "language": "C",
-      "bytes": 18030582,
-      "percent": 6.5
-    },
-    {
-      "language": "IGOR Pro",
-      "bytes": 12488397,
-      "percent": 4.5
+      "bytes": 9688017,
+      "percent": 52.2
     },
     {
       "language": "Rust",
-      "bytes": 6728810,
-      "percent": 2.4
+      "bytes": 5810446,
+      "percent": 31.3
+    },
+    {
+      "language": "C++",
+      "bytes": 1592376,
+      "percent": 8.6
+    },
+    {
+      "language": "Vim Script",
+      "bytes": 612893,
+      "percent": 3.3
+    },
+    {
+      "language": "JavaScript",
+      "bytes": 367827,
+      "percent": 2.0
+    },
+    {
+      "language": "CSS",
+      "bytes": 85736,
+      "percent": 0.5
     }
   ],
-  "topLanguagesText": "C++ (30.8%), Python (28.6%), HTML (22.6%), C (6.5%), IGOR Pro (4.5%), Rust (2.4%)",
-  "languageSampledRepos": 200,
+  "topLanguagesText": "Python (52.2%), Rust (31.3%), C++ (8.6%), Vim Script (3.3%), JavaScript (2%), CSS (0.5%)",
+  "languageSampledRepos": 137,
   "orgsIncluded": [
     "ornlneutronimaging"
   ],

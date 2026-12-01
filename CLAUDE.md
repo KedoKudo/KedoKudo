@@ -24,7 +24,24 @@ STATS_SOURCE_FILE=data/stats.json uv run scripts/update_profile.py
 uv run scripts/ai_highlight.py
 ```
 
+## `update_profile.py` environment variables
+
+| Variable | Meaning (default) |
+| --- | --- |
+| `GITHUB_USERNAME` | GitHub login to profile (`KedoKudo`) |
+| `GITHUB_TOKEN` | token for authenticated API calls; recommended in CI |
+| `ORG_NAMES` | comma-separated orgs whose repos are also tracked |
+| `ORG_REPO_FILTER` | `contributed` counts only org repos the user contributed to; `all` counts every public org repo (`contributed`) |
+| `ORG_REPO_LIMIT` | cap on org repos after filtering; 0 means no cap (`0`) |
+| `INCLUDE_FORKS` | `true` also counts forked repos (`false`) |
+| `EXCLUDED_LANGUAGES` | comma-separated languages dropped from the breakdown (`Makefile,Jupyter Notebook`) |
+| `LANGUAGE_MODE` | `bytes` (per-repo language bytes) or `primary` (`primary`) |
+| `LANGUAGE_REPO_LIMIT` | max repos sampled for byte counts (`120`) |
+| `TOP_LANGUAGES_LIMIT` | languages shown in the breakdown (`6`) |
+| `STATS_SOURCE_FILE` | JSON file to read stats from, skipping the API |
+
 ## Notes
 
 - The workflow needs an `OPENROUTER_API_KEY` repository secret for the AI highlight step; everything else runs on the default `GITHUB_TOKEN`.
-- `data/highlight.md` is committed so the README renders the last good highlight even when the AI step is skipped.
+- `data/highlight.md` is committed so the README renders the last good highlight even when the AI step is skipped. Its first line, `<!-- updated: YYYY-MM-DD -->`, dates the highlight's credit line.
+- Layout follows Chen's design principles: calm by default, detail on demand. Keep emoji, colored badges and extra animation off the main page; secondary sections go in `<details>`.
