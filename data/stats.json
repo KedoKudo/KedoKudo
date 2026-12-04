@@ -1,44 +1,44 @@
 {
   "username": "KedoKudo",
-  "generatedAt": "2026-12-03T11:43:58.843444Z",
+  "generatedAt": "2026-12-04T18:08:10.395374Z",
   "followers": 43,
   "following": 95,
-  "publicRepos": 200,
-  "trackedRepos": 228,
+  "publicRepos": 201,
+  "trackedRepos": 229,
   "totalStars": 71,
   "topLanguages": [
     {
       "language": "C++",
-      "bytes": 85417328,
-      "percent": 30.8
+      "bytes": 94202139,
+      "percent": 31.6
     },
     {
       "language": "Python",
-      "bytes": 79362694,
-      "percent": 28.6
+      "bytes": 84367570,
+      "percent": 28.3
     },
     {
       "language": "HTML",
-      "bytes": 62830349,
-      "percent": 22.6
+      "bytes": 62881175,
+      "percent": 21.1
     },
     {
       "language": "C",
-      "bytes": 18030582,
-      "percent": 6.5
+      "bytes": 18243624,
+      "percent": 6.1
     },
     {
       "language": "IGOR Pro",
       "bytes": 12488397,
-      "percent": 4.5
+      "percent": 4.2
     },
     {
       "language": "Rust",
-      "bytes": 6912818,
-      "percent": 2.5
+      "bytes": 7123995,
+      "percent": 2.4
     }
   ],
-  "topLanguagesText": "C++ (30.8%), Python (28.6%), HTML (22.6%), C (6.5%), IGOR Pro (4.5%), Rust (2.5%)",
+  "topLanguagesText": "C++ (31.6%), Python (28.3%), HTML (21.1%), C (6.1%), IGOR Pro (4.2%), Rust (2.4%)",
   "languageSampledRepos": 200,
   "orgsIncluded": [
     "ornlneutronimaging"
