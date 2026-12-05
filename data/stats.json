@@ -1,6 +1,6 @@
 {
   "username": "KedoKudo",
-  "generatedAt": "2026-12-04T18:08:10.395374Z",
+  "generatedAt": "2026-12-05T18:09:56.385728Z",
   "followers": 43,
   "following": 95,
   "publicRepos": 201,
@@ -14,7 +14,7 @@
     },
     {
       "language": "Python",
-      "bytes": 84367570,
+      "bytes": 84355179,
       "percent": 28.3
     },
     {
@@ -34,11 +34,11 @@
     },
     {
       "language": "Rust",
-      "bytes": 7123995,
-      "percent": 2.4
+      "bytes": 6863516,
+      "percent": 2.3
     }
   ],
-  "topLanguagesText": "C++ (31.6%), Python (28.3%), HTML (21.1%), C (6.1%), IGOR Pro (4.2%), Rust (2.4%)",
+  "topLanguagesText": "C++ (31.6%), Python (28.3%), HTML (21.1%), C (6.1%), IGOR Pro (4.2%), Rust (2.3%)",
   "languageSampledRepos": 200,
   "orgsIncluded": [
     "ornlneutronimaging"
