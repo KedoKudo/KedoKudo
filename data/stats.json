@@ -1,44 +1,44 @@
 {
   "username": "KedoKudo",
-  "generatedAt": "2026-12-05T18:09:56.385728Z",
+  "generatedAt": "2026-12-06T17:59:18.974573Z",
   "followers": 43,
   "following": 95,
-  "publicRepos": 201,
-  "trackedRepos": 229,
+  "publicRepos": 202,
+  "trackedRepos": 230,
   "totalStars": 71,
   "topLanguages": [
     {
+      "language": "TypeScript",
+      "bytes": 189418987,
+      "percent": 38.5
+    },
+    {
       "language": "C++",
-      "bytes": 94202139,
-      "percent": 31.6
+      "bytes": 94249405,
+      "percent": 19.2
     },
     {
       "language": "Python",
-      "bytes": 84355179,
-      "percent": 28.3
+      "bytes": 84647006,
+      "percent": 17.2
     },
     {
       "language": "HTML",
-      "bytes": 62881175,
-      "percent": 21.1
+      "bytes": 62989058,
+      "percent": 12.8
     },
     {
       "language": "C",
-      "bytes": 18243624,
-      "percent": 6.1
+      "bytes": 18352991,
+      "percent": 3.7
     },
     {
       "language": "IGOR Pro",
       "bytes": 12488397,
-      "percent": 4.2
-    },
-    {
-      "language": "Rust",
-      "bytes": 6863516,
-      "percent": 2.3
+      "percent": 2.5
     }
   ],
-  "topLanguagesText": "C++ (31.6%), Python (28.3%), HTML (21.1%), C (6.1%), IGOR Pro (4.2%), Rust (2.3%)",
+  "topLanguagesText": "TypeScript (38.5%), C++ (19.2%), Python (17.2%), HTML (12.8%), C (3.7%), IGOR Pro (2.5%)",
   "languageSampledRepos": 200,
   "orgsIncluded": [
     "ornlneutronimaging"
