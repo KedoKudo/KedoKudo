@@ -1,16 +1,16 @@
 {
   "username": "KedoKudo",
-  "generatedAt": "2026-12-07T09:13:39.171816Z",
+  "generatedAt": "2026-12-07T23:00:37.854367Z",
   "followers": 43,
   "following": 95,
-  "publicRepos": 202,
-  "trackedRepos": 230,
+  "publicRepos": 201,
+  "trackedRepos": 229,
   "totalStars": 71,
   "topLanguages": [
     {
       "language": "TypeScript",
       "bytes": 189418987,
-      "percent": 38.5
+      "percent": 38.6
     },
     {
       "language": "C++",
@@ -19,7 +19,7 @@
     },
     {
       "language": "Python",
-      "bytes": 84649229,
+      "bytes": 84350806,
       "percent": 17.2
     },
     {
@@ -38,7 +38,7 @@
       "percent": 2.5
     }
   ],
-  "topLanguagesText": "TypeScript (38.5%), C++ (19.2%), Python (17.2%), HTML (12.8%), C (3.7%), IGOR Pro (2.5%)",
+  "topLanguagesText": "TypeScript (38.6%), C++ (19.2%), Python (17.2%), HTML (12.8%), C (3.7%), IGOR Pro (2.5%)",
   "languageSampledRepos": 200,
   "orgsIncluded": [
     "ornlneutronimaging"
