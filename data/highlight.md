@@ -1,4 +1,3 @@
-- Driving active development on [ornlneutronimaging/NEREIDS](https://github.com/ornlneutronimaging/NEREIDS), where I'm merging a steady stream of PRs and exploring areas like core thermometry runs, instrument modeling, and survival/fit analysis.
-- Advancing [ornlneutronimaging/bm3dornl](https://github.com/ornlneutronimaging/bm3dornl), my BM3D-based denoising work for neutron imaging, with new branches and pull requests in flight.
-- Experimenting on my personal projects [KedoKudo/orca](https://github.com/KedoKudo/orca) and [KedoKudo/splash](https://github.com/KedoKudo/splash), while also contributing to upstream [stablyai/orca](https://github.com/stablyai/orca).
-- Polishing release and documentation tooling, including a docs/release-skill update in [ornlneutronimaging/NeuNorm](https://github.com/ornlneutronimaging/NeuNorm) and a fix for the Homebrew cask DMG checksum workflow.
+- Driving most of my recent development on [ornlneutronimaging/NEREIDS](https://github.com/ornlneutronimaging/NEREIDS), where I've been opening and reviewing a steady stream of pull requests, including work on a `fix/calibration-domain-and-loader` branch for neutron imaging calibration and data loading.
+- Maintaining and iterating on [ornlneutronimaging/bm3dornl](https://github.com/ornlneutronimaging/bm3dornl), merging pull requests and discussing improvements to this BM3D-based denoising library.
+- Tidying up my [KedoKudo/splash](https://github.com/KedoKudo/splash) repository with some branch cleanup on the side.
