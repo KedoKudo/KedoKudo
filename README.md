@@ -60,7 +60,7 @@ I work at the intersection of **neutron scattering science**, **AI research**, a
   <img src="assets/stats.svg" alt="GitHub snapshot showing followers, repository and star counts plus top languages." />
 </p>
 
-<p><sub>Last sync: Friday, December 25, 2026 at 3:25 AM CST · 42 followers · 229 repos tracked (201 public) · 72 stars · Top languages: TypeScript (38.4%), C++ (19.1%), Python (17.2%), HTML (12.8%), C (3.7%), IGOR Pro (2.5%)</sub></p>
+<p><sub>Last sync: Saturday, December 26, 2026 at 3:24 AM CST · 41 followers · 229 repos tracked (201 public) · 72 stars · Top languages: TypeScript (38.4%), C++ (19.1%), Python (17.2%), HTML (12.8%), C (3.7%), IGOR Pro (2.5%)</sub></p>
 
 <p align="center">
   <picture>
@@ -86,4 +86,4 @@ This README is not edited by hand — it's the output of a small agentic pipelin
 [![ORNL](https://img.shields.io/badge/ORNL-Profile-orange?style=flat&logo=atom)](https://www.ornl.gov/staff-profile/chen-zhang)
 [![ORCID](https://img.shields.io/badge/ORCID-Profile-green?style=flat&logo=orcid)](https://orcid.org/0000-0001-8374-4467)
 
-<sub>Last updated on Friday, December 25, 2026 at 3:25 AM CST.</sub>
+<sub>Last updated on Saturday, December 26, 2026 at 3:24 AM CST.</sub>
