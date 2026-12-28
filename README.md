@@ -17,9 +17,9 @@ I work at the intersection of **neutron scattering science**, **AI research**, a
 ## 🤖 Currently Exploring
 
 <!-- AI-HIGHLIGHT:START -->
-- Driving active development on [bm3dornl](https://github.com/ornlneutronimaging/bm3dornl), my BM3D-based denoising tool for neutron imaging, with a focus on release readiness, GUI crash reporting, and error logging improvements.
-- Hardening the release workflow in [bm3dornl](https://github.com/ornlneutronimaging/bm3dornl) through dedicated branches for release-check scripts and a release-identity baseline.
-- Refining fitting models in [NEREIDS](https://github.com/ornlneutronimaging/NEREIDS), exploring narrow Doppler slopes and detector-grid response characterization.
+- Most of my energy right now is going into [ornlneutronimaging/NEREIDS](https://github.com/ornlneutronimaging/NEREIDS), where I'm cutting a release candidate, fixing region calibration, and merging a steady stream of pull requests.
+- I'm refining Timepix detector data processing through [ornlneutronimaging/mcpevent2hist](https://github.com/ornlneutronimaging/mcpevent2hist) and [ornlneutronimaging/timepix_geometry_correction](https://github.com/ornlneutronimaging/timepix_geometry_correction), opening PRs to improve event-to-histogram conversion and geometry correction.
+- On the side, I'm experimenting in [KedoKudo/splash](https://github.com/KedoKudo/splash), exploring ideas around DCBox KV spill handling on a dedicated feature branch.
 <!-- AI-HIGHLIGHT:END -->
 
 <sub>✨ This section is written by <a href="https://www.anthropic.com/claude">Claude</a> (`anthropic/claude-opus-4.8` via <a href="https://openrouter.ai">OpenRouter</a>), which reviews my recent public GitHub activity on a schedule and summarizes what I've been working on. See <a href="#%EF%B8%8F-how-this-profile-works">how this profile works</a>.</sub>
@@ -60,7 +60,7 @@ I work at the intersection of **neutron scattering science**, **AI research**, a
   <img src="assets/stats.svg" alt="GitHub snapshot showing followers, repository and star counts plus top languages." />
 </p>
 
-<p><sub>Last sync: Sunday, December 27, 2026 at 3:24 AM CST · 41 followers · 229 repos tracked (201 public) · 72 stars · Top languages: TypeScript (38.4%), C++ (19.1%), Python (17.2%), HTML (12.8%), C (3.7%), IGOR Pro (2.5%)</sub></p>
+<p><sub>Last sync: Monday, December 28, 2026 at 3:12 AM CST · 41 followers · 229 repos tracked (201 public) · 72 stars · Top languages: TypeScript (38.4%), C++ (19.1%), Python (17.2%), HTML (12.8%), C (3.7%), IGOR Pro (2.5%)</sub></p>
 
 <p align="center">
   <picture>
@@ -86,4 +86,4 @@ This README is not edited by hand — it's the output of a small agentic pipelin
 [![ORNL](https://img.shields.io/badge/ORNL-Profile-orange?style=flat&logo=atom)](https://www.ornl.gov/staff-profile/chen-zhang)
 [![ORCID](https://img.shields.io/badge/ORCID-Profile-green?style=flat&logo=orcid)](https://orcid.org/0000-0001-8374-4467)
 
-<sub>Last updated on Sunday, December 27, 2026 at 3:24 AM CST.</sub>
+<sub>Last updated on Monday, December 28, 2026 at 3:12 AM CST.</sub>

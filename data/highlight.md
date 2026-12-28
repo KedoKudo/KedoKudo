@@ -1,3 +1,3 @@
-- Driving active development on [bm3dornl](https://github.com/ornlneutronimaging/bm3dornl), my BM3D-based denoising tool for neutron imaging, with a focus on release readiness, GUI crash reporting, and error logging improvements.
-- Hardening the release workflow in [bm3dornl](https://github.com/ornlneutronimaging/bm3dornl) through dedicated branches for release-check scripts and a release-identity baseline.
-- Refining fitting models in [NEREIDS](https://github.com/ornlneutronimaging/NEREIDS), exploring narrow Doppler slopes and detector-grid response characterization.
+- Most of my energy right now is going into [ornlneutronimaging/NEREIDS](https://github.com/ornlneutronimaging/NEREIDS), where I'm cutting a release candidate, fixing region calibration, and merging a steady stream of pull requests.
+- I'm refining Timepix detector data processing through [ornlneutronimaging/mcpevent2hist](https://github.com/ornlneutronimaging/mcpevent2hist) and [ornlneutronimaging/timepix_geometry_correction](https://github.com/ornlneutronimaging/timepix_geometry_correction), opening PRs to improve event-to-histogram conversion and geometry correction.
+- On the side, I'm experimenting in [KedoKudo/splash](https://github.com/KedoKudo/splash), exploring ideas around DCBox KV spill handling on a dedicated feature branch.
